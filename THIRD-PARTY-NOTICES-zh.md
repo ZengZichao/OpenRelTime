@@ -4,8 +4,7 @@
 
 OpenRelTime 采用 **GNU General Public License v3.0 或更高版本**（见 `LICENSE`）。
 本文件记录参考材料的来源，以及从 GPL 兼容来源改造而来的代码或常数，以满足
-GPL-3 §4/§5 的要求，同时落实项目的许可决策 ADR-003（索引见
-`docs/adr/README-zh.md`）。
+GPL-3 §4/§5 的要求。
 
 ## 1. R3F（GPL-3）——行为参考
 
@@ -15,9 +14,8 @@ GPL-3 §4/§5 的要求，同时落实项目的许可决策 ADR-003（索引见
   `R/corrtest.R`、`R/ddbd.R`、`R/tree2table.R`。
 * 复用性质：
   * RRF 遍历的后序/前序结构、零枝长 epsilon 保护的放置位置、末端孙辈速率的回填、
-    前序调整中祖辈速率的特例处理，以及速率比保护，都是按**语义**复刻的（ADR-003 中
-    的 Level L2/L3），以便 OpenRelTime 在数值上复现 R3F（门槛 G2a 与 G2b，见
-    `docs/validation-zh.md`）；相应代码内嵌了形如
+    前序调整中祖辈速率的特例处理，以及速率比保护，都是按**语义**复刻的，以便
+    OpenRelTime 在数值上复现 R3F（门槛 G2a 与 G2b）；相应代码内嵌了形如
     `R3F/R/rrf_times.R lines 114-131` 的行内引用；
   * CorrTest 的归一化常数、逻辑回归系数与 P 值档位取自 `corrtest.R` 第 555-584 行
     （事实与参数，引用到 Tao et al. 2019）；
@@ -40,8 +38,7 @@ GPL-3 §4/§5 的要求，同时落实项目的许可决策 ADR-003（索引见
 
 * 外群置根加剔除的流程（`openreltime/treeio.py::root_outgroup`、
   `openreltime/tree.py::contract_unary_nodes`）复现 `ape::root(resolve.root = TRUE)`
-  加 `ape::drop.tip`（ape 5.8.1）的可观测行为，使输出的树可互换。相关记录见
-  `docs/adr/ADR-004-tree-operations-zh.md`。
+  加 `ape::drop.tip`（ape 5.8.1）的可观测行为，使输出的树可互换。
 * 版权：(c) Emmanuel Paradis, Klaus Schliep。GPL-2+。
 
 ## 4. 第三方数据

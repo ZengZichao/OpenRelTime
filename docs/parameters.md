@@ -96,7 +96,7 @@ alone.
   optional and unset means `None`.
 * The tree is rooted on the outgroup MRCA and the outgroup tips are removed;
   output contains ingroup tips only.  Behaviour matches
-  `ape::root(resolve.root=TRUE)` + `ape::drop.tip` (ADR-004).
+  `ape::root(resolve.root=TRUE)` + `ape::drop.tip`.
 * Recommendation: use 1-5 slowly evolving taxa that form a clade.
 * Two input forms: a **single tip**, or **multiple tips** that must form a
   complete clade (see `outgroup_check`).  A token that is not a tip name is
@@ -104,7 +104,7 @@ alone.
   prefixes and expanded to its members.
 * Omitting the flag triggers no warning, yet every RelTime quantity is anchored
   on the root: the root position in the input file directly determines all node
-  ages.  Confirm the topology yourself (`docs/validation.md` §5).
+  ages.  Confirm the topology yourself.
 
 ### `taxon_table` — tip classification
 * Type: `None` | `{group: [tip, ...]}` mapping (API:
@@ -426,7 +426,7 @@ duplicate node ids raise too.
   used.  That run used `g = 0.78` with `20` subsamples x `20` replicates
   (`lbs_codelines.r` line 14), whereas OpenRelTime's defaults are `0.7` and
   `10 x 10`.  The defaults therefore reproduce the *method*, not that specific
-  published protocol (see `docs/validation.md`).
+  published protocol.
 
 ### `n_subsample`, `n_replicate`
 * Defaults 10 and 10 (100 IQ-TREE runs).  `seed` controls all resampling,
@@ -457,7 +457,7 @@ duplicate node ids raise too.
 
 ### `megacc`
 * CLI `--megacc PATH`, required: the path to the `megacc` executable.  It is
-  not installed by CI and never downloaded — see `docs/validation.md`.
+  not installed by CI and never downloaded.
 
 ### `calibrations`
 * CLI `-c/--calibrations PATH`, optional: the same `calibrations.tsv` format

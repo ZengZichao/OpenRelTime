@@ -87,13 +87,13 @@ OpenRelTime 的每一个可选参数：语义、默认值、取值范围与使�
 * 默认：`None`——不置根也不剔除；树按读入原样使用，且必须已经是有根二叉树。
   CLI 选项同样可选，不传即 `None`。
 * 软件在外群的 MRCA 处置根，随后删除外群末端，输出仅含内群末端。行为与
-  `ape::root(resolve.root=TRUE)` 加 `ape::drop.tip` 一致（ADR-004）。
+  `ape::root(resolve.root=TRUE)` 加 `ape::drop.tip` 一致。
 * 建议：使用 1～5 个演化较慢、构成单系群的分类群。
 * 两种写法：**单个末端**，或**多个末端**且必须构成完整单系群（见
   `outgroup_check`）。不是末端名的记号会按**类群名称**解析（经 `taxon_table`
   或末端标签前缀自动识别），并展开为该名称的全部成员。
 * 省略该选项不会触发任何警告，而所有 RelTime 量都锚定在根上：输入文件的根位置
-  直接决定全部节点年龄。请务必自行确认拓扑（`docs/validation-zh.md` §5）。
+  直接决定全部节点年龄。请务必自行确认拓扑。
 
 ### `taxon_table` — 末端分类信息
 * 类型：`None` 或 `{group: [tip, ...]}` 映射（键为类群名，值为该类的末端列表；API：
@@ -360,8 +360,7 @@ OpenRelTime 的每一个可选参数：语义、默认值、取值范围与使�
 * 默认值落在 RelTime-JA 抽样器许可范围*之内*（`lb_sampler.R` 第 4 行）；但它**不**
   是那次已发表运行所用的取值。该运行使用 `g = 0.78`、`20` 个
   子采样乘 `20` 个复制（`lbs_codelines.r` 第 14 行），而 OpenRelTime 的默认是
-  `0.7` 与 `10 x 10`。因此默认值复现的是*方法*，不是那个具体的已发表协议（见
-  `docs/validation-zh.md`）。
+  `0.7` 与 `10 x 10`。因此默认值复现的是*方法*，不是那个具体的已发表协议。
 
 ### `n_subsample`、`n_replicate`
 * 默认 10 与 10（即 100 次 IQ-TREE 运行）。`seed` 控制全部重采样，包括每次
@@ -387,8 +386,7 @@ OpenRelTime 的每一个可选参数：语义、默认值、取值范围与使�
 ## MEGA-CC 桥接（`megacc`）
 
 ### `megacc`
-* CLI `--megacc PATH`，必填：`megacc` 可执行文件的路径。CI 既不安装也不下载
-  它——见 `docs/validation-zh.md`。
+* CLI `--megacc PATH`，必填：`megacc` 可执行文件的路径。CI 既不安装也不下载它。
 
 ### `calibrations`
 * CLI `-c/--calibrations PATH`，可选：与 `calibrate` 相同的

@@ -113,8 +113,7 @@ all outputs contain ingroup only.  Two forms are supported:
 pruning happen: the tree is used exactly as read.  Every RelTime quantity is
 anchored on the root, so the root position in the input file silently determines
 all node ages and OpenRelTime does **not** warn about it — confirm the input is
-rooted on the clade you intend (R3F requires an outgroup; see
-`docs/validation.md` §5).
+rooted on the clade you intend (R3F requires an outgroup).
 
 **Complete-clade check.**  A multi-tip outgroup must form a complete clade
 (a monophyletic group): after tracing the specified branches back to their
@@ -317,8 +316,7 @@ output directory (the CLI default is the output directory itself; the API's
 `workdir=None` instead makes a temporary directory and leaves it behind);
 `--seed` also reaches each IQ-TREE run as `-seed`.  The `--gamma 0.7` /
 `10 x 10` defaults sit inside the admissible BLB range but do **not** reproduce
-the published RelTime-JA run (`g = 0.78`, `20 x 20`); see `docs/parameters.md`
-and `docs/validation.md`.
+the published RelTime-JA run (`g = 0.78`, `20 x 20`); see `docs/parameters.md`.
 
 ### 3.9 MEGA-CC bridge (optional)
 
@@ -340,7 +338,7 @@ R3F/MEGA results and the shipped golden files rather than by a head-to-head run
 here; and
 OpenRelTime's analytical RRF layer lacks MEGA's likelihood-ratio refinement, so
 node-by-node differences from MEGA are expected and this is a comparison tool,
-not an equivalence claim (see `docs/validation.md`).
+not an equivalence claim.
 
 ## 4. Calibration file format
 
@@ -470,7 +468,7 @@ On the 274-tip mammalian benchmark the rate gate G2a asserts a regression slope
 >= 0.999 and a median relative deviation <= 1e-6, and the time gate G2b a slope
 >= 0.999 plus a per-node maximum <= 1e-6.  The observed medians are ~6.8e-16
 (rates) and ~8.7e-16 (times); the rate maximum, ~4.8e-15, is measured but
-carries no assertion (see `docs/validation.md`).
+carries no assertion.
 
 **Q3. The tree has many zero-length branches.**
 OpenRelTime warns when ≥ 10% of branches are zero (the R3F threshold).
@@ -527,8 +525,7 @@ bounds), msz014 (CorrTest) and btab307 (ddBD).
   Python 3.13 on Windows (`windows-latest`, engine plus end-to-end suites).
   The Windows job was added for 0.1.1 and its first run is the next push;
   external-tool paths (IQ-TREE for `blb`, MEGA-CC for `megacc`) are not
-  installed in the workflow on **any** platform — see `docs/validation.md` for
-  the tested-vs-claimed breakdown;
+  installed in the workflow on **any** platform;
 - all randomness (polytomy binarisation, effective bounds, BLB, sister
   resampling) flows through `--seed` and is recorded in `_report.json`.  Only
   the polytomy draw uses the stdlib `random.Random` instead of numpy, and

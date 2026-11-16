@@ -5,8 +5,7 @@
 OpenRelTime is licensed under the **GNU General Public License v3.0 or
 later** (`LICENSE`).  This file records the provenance of reference material
 and any code or constants adapted from GPL-compatible sources, as required by
-GPL-3 §4/§5 and by the project licence decision ADR-003 (indexed in
-`docs/adr/README.md`).
+GPL-3 §4/§5.
 
 ## 1. R3F (GPL-3) — behavioural reference
 
@@ -17,9 +16,8 @@ GPL-3 §4/§5 and by the project licence decision ADR-003 (indexed in
   * the postorder/preorder structure of the RRF traversal, the placement of
     zero-length epsilon guards, the tip-grandchild rate backfill, the
     grandparent-rate special case in the preorder adjustment and the
-    rate-ratio guard were replicated **semantically** (Level L2/L3 in
-    ADR-003) so that OpenRelTime reproduces R3F numerically (Gate G2a/G2b,
-    see `docs/validation.md`);
+    rate-ratio guard were replicated **semantically** so that OpenRelTime
+    reproduces R3F numerically (Gate G2a/G2b);
     corresponding code carries inline citations such as
     `R3F/R/rrf_times.R lines 114-131`;
   * CorrTest normalisation constants, logistic coefficients and P-value
@@ -50,8 +48,7 @@ GPL-3 §4/§5 and by the project licence decision ADR-003 (indexed in
 * The outgroup rooting + pruning procedure (`openreltime/treeio.py::root_outgroup`,
   `openreltime/tree.py::contract_unary_nodes`) reproduces the observed
   behaviour of `ape::root(resolve.root = TRUE)` + `ape::drop.tip` (ape 5.8.1)
-  so that output trees are interchangeable.  Documented in
-  `docs/adr/ADR-004-tree-operations.md`.
+  so that output trees are interchangeable.
 * Copyright: (c) Emmanuel Paradis, Klaus Schliep.  GPL-2+.
 
 ## 4. Third-party data

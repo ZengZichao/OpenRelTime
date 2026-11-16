@@ -58,7 +58,7 @@ openreltime megacc -i mam.treefile -c calibrations.tsv --megacc /opt/megacc \
 # 结果写入 mam_mega_megacc_times.csv
 ```
 
-桥接有两个限制，详见 `docs/validation-zh.md`。第一，它需要真实的 `megacc` 可执行
+桥接有两个限制。第一，它需要真实的 `megacc` 可执行
 文件，CI 既不安装也不运行该程序，因此 MEGA-CC 的一致性依据已发表的 R3F/MEGA 结果与
 随包金标准文件确立，而不是依据此处新做的头对头运行。第二，OpenRelTime
 的解析 RRF 层缺少 MEGA 的似然比精修，逐节点差异属预期之内。把它当作对照工具，

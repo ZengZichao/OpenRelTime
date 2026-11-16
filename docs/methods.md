@@ -64,8 +64,7 @@ variance `Vobs(R)` (eqs 9-14) and distributed over branches proportional to
 `b^2`; node-time variance is `sum_j (dt_i/db_j)^2 v(b_j)` (eq 7).  Partial
 derivatives are evaluated by central finite differences of the whole
 estimation pipeline (equivalent to the paper's closed forms + recursion
-under the no-covariance assumption; ADR-005, indexed in
-`docs/adr/README.md`).  Intervals use final
+under the no-covariance assumption).  Intervals use final
 (calibrated) rates and are truncated at hard calibration bounds.
 
 Two consistency rules keep the published equations from being mixed:
@@ -87,8 +86,7 @@ Two consistency rules keep the published equations from being mixed:
 
 The effective-bounds method additionally reports its own uncertainty as
 empirical 2.5/97.5 node-age quantiles in `<prefix>_effective_bounds.csv`; both
-are available and answer slightly different questions (see
-`docs/validation.md` and tutorial 2).
+are available and answer slightly different questions (see tutorial 2).
 
 ## 5. Assumptions and known limitations
 
@@ -113,8 +111,7 @@ are available and answer slightly different questions (see
   birth-death process with constant rates over the tree.
 * **No warning when the outgroup is omitted.**  `--outgroup` is optional in
   the CLI, and an unrooted input is accepted as read; its root position then
-  silently determines every age (R3F requires an outgroup).  See
-  `docs/validation.md` §5.
+  silently determines every age (R3F requires an outgroup).
 
 ## 6. Validation (test suite)
 
@@ -128,7 +125,4 @@ are available and answer slightly different questions (see
 | G7 | calibration hitting bounds, joint constraints, conflict detection, effective bounds | pass |
 | G7+ | regression gates: bound-less rows rejected, `RV(R)` positive/saturating, pinned-node intervals, CI follows the calibrated estimator | pass |
 
-Run `python -m pytest tests/` to reproduce.  The complete gate map (G1-G9: what
-each gate asserts, which shipped modules are outside its coverage, and which
-platforms are measured rather than claimed) is in
-[`validation.md`](validation.md).
+Run `python -m pytest tests/` to reproduce.

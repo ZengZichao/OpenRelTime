@@ -3,8 +3,7 @@
 The RRF analytical solution of Tamura et al. (2018, MBE 35:1770-1782) is a
 node-local algorithm that needs controllable post-/pre-order traversals,
 composite-length caches and clade identities.  Neither Bio.Phylo nor DendroPy
-exposed these efficiently (ADR-001/ADR-002, indexed in docs/adr/README.md), hence
-this minimal self-contained structure.
+exposed these efficiently, hence this minimal self-contained structure.
 """
 
 from __future__ import annotations
@@ -300,8 +299,7 @@ def contract_unary_nodes(
     discard_root_edge:
         When the root ends up with a single child, replace the root by that
         child and *discard* the connecting edge length.  This mirrors the
-        observed behaviour of ``ape::drop.tip`` on outgroup-rooted trees
-        (documented in docs/adr/ADR-004-tree-operations.md).
+        observed behaviour of ``ape::drop.tip`` on outgroup-rooted trees.
 
     Returns
     -------

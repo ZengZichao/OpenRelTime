@@ -70,7 +70,7 @@ include = ["openreltime*"]
 testpaths = ["tests"]
 addopts = "-q"
 markers = [
-    """gate(id): validation gate this test asserts, per docs/validation.md §1 \
+    """gate(id): validation gate this test asserts \
 (G1, G2a, G2b, G2c, G3, G4, G5, G6, G7, G8; G9 is measured, never asserted)""",
 ]
 

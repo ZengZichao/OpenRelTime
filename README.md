@@ -51,7 +51,7 @@ OpenRelTime reproduces R3F numerically on the 274-tip mammalian benchmark
 and 8.7e-16 for times).  The automated gates assert a slope >= 0.999 plus a
 median relative deviation <= 1e-6 for rates (G2a) and a per-node maximum
 <= 1e-6 for times (G2b); the observed rate maximum (~4.8e-15) is measured but
-carries no assertion — see `docs/validation.md`.  On top of the shared core
+carries no assertion.  On top of the shared core
 OpenRelTime adds the modules R3F lacks — calibration conversion and analytical
 confidence intervals (msz236) — plus an end-to-end BLB pipeline.
 
@@ -92,8 +92,7 @@ excluded from the matrix in `.github/workflows/ci.yml` to keep the runner queue
 short, so macOS is a single-interpreter check rather than a 3.10-3.13 claim.
 Windows (`windows-latest`) runs both the engine and the end-to-end suites in a
 separate job on Python 3.13; the job was added for 0.1.1, so its first evidence
-is the next Actions run (see `docs/validation.md` for the tested-vs-claimed
-breakdown and for the one Windows limitation the suites do not cover).
+is the next Actions run.
 
 ## OpenRelTime Studio (desktop GUI) — separate product
 
@@ -217,9 +216,8 @@ in [`docs/tutorials/tutorial2-end-to-end.md`](docs/tutorials/tutorial2-end-to-en
 
 ## Validation
 
-The test suite encodes the project's acceptance gates; each gate, what it
-actually asserts, and which shipped modules it does *not* cover are listed in
-[`docs/validation.md`](docs/validation.md).  One command reproduces them all:
+The test suite encodes the project's acceptance gates.  One command reproduces
+them all:
 
 ```bash
 python -m pytest tests/
@@ -246,10 +244,7 @@ to its counterpart at the top.  Index: [docs/README.md](docs/README.md).
 | [docs/usage-en.md](docs/usage-en.md) | Detailed user guide — every subcommand, output file, FAQ and error message | [docs/usage-zh.md](docs/usage-zh.md) |
 | [docs/parameters.md](docs/parameters.md) | Parameter handbook — every option, with a per-subcommand option matrix | [docs/parameters-zh.md](docs/parameters-zh.md) |
 | [docs/methods.md](docs/methods.md) | Methods, assumptions and limitations | [docs/methods-zh.md](docs/methods-zh.md) |
-| [docs/validation.md](docs/validation.md) | Validation gates, coverage gaps, tested platforms | [docs/validation-zh.md](docs/validation-zh.md) |
 | [docs/tutorials/](docs/tutorials/) | Three step-by-step tutorials | [same directory](docs/tutorials/), `*_zh.md` |
-| [docs/adr/README.md](docs/adr/README.md) | Architecture-decision-record index | [docs/adr/README-zh.md](docs/adr/README-zh.md) |
-| [CHANGELOG.md](CHANGELOG.md) | Release notes | [CHANGELOG-zh.md](CHANGELOG-zh.md) |
 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Reference material and adapted constants, per source | [THIRD-PARTY-NOTICES-zh.md](THIRD-PARTY-NOTICES-zh.md) |
 | [data/PROVENANCE.md](data/PROVENANCE.md) | Origin, licence and citation of every bundled third-party file | [data/PROVENANCE-zh.md](data/PROVENANCE-zh.md) |
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """Print the collected test count of every suite in this repository.
 
-The manuscript and ``docs/validation.md`` quote per-suite test counts, and those
-numbers drift silently whenever a test is added.  This script makes them
-machine-checkable: it runs ``pytest --collect-only`` for each suite and prints
-the collected count, per file, optionally as JSON for CI or doc generation.
+Per-suite test counts drift silently whenever a test is added.  This script
+makes them machine-checkable: it runs ``pytest --collect-only`` for each suite
+and prints the collected count, per file, optionally as JSON for CI or doc
+generation.
 
 Suites (they are *not* all collected by a bare ``python -m pytest``)::
 
@@ -128,8 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{'total':<{width}s}{result['total']:>6d}")
         print(
             "\nNOTE: a bare `python -m pytest` collects only tests/ (testpaths in "
-            "pyproject.toml);\ne2e_tests/ is a separate CI step. See "
-            "docs/validation.md."
+            "pyproject.toml);\ne2e_tests/ is a separate CI step."
         )
     return 1 if failed else 0
 

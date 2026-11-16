@@ -49,8 +49,8 @@ little bootstraps，轻量自助重采样）管线。所有功能都提供 Pytho
 OpenRelTime 在 274 分类群哺乳动物基准树上与 R3F 数值一致：回归斜率 1.0000，速率与
 时间的实测中位相对偏差分别为 6.8e-16 和 8.7e-16。自动验收门槛的判据是：速率
 （G2a）斜率 ≥ 0.999 且中位相对偏差 ≤ 1e-6，时间（G2b）斜率 ≥ 0.999 且逐节点最大
-相对偏差 ≤ 1e-6；实测的速率最大偏差（约 4.8e-15）只是观测值，不受任何断言约束，
-详见 `docs/validation-zh.md`。在共享核心之上，OpenRelTime 补齐了 R3F 缺失的校正
+相对偏差 ≤ 1e-6；实测的速率最大偏差（约 4.8e-15）只是观测值，不受任何断言约束。
+在共享核心之上，OpenRelTime 补齐了 R3F 缺失的校正
 转换与解析置信区间（msz236），并提供端到端的 BLB 管线。
 
 ## 安装
@@ -87,8 +87,7 @@ pip install --editable ".[dev,plot]"   # 核心（numpy、scipy、pandas、click
 ——`.github/workflows/ci.yml` 的矩阵排除了 macOS 上较旧的三个解释器，以缩
 短排队时间，所以 macOS 只是单解释器检查，而不是 3.10～3.13 的覆盖声明。
 Windows（`windows-latest`）以一个独立作业在 Python 3.13 上同时运行引擎套件与端到端
-套件；该作业自 0.1.1 加入，因此其首个证据要等下一次 Actions 运行（已测与仅声明的对照、
-以及套件覆盖不到的一条 Windows 局限，见 `docs/validation-zh.md`）。
+套件；该作业自 0.1.1 加入，因此其首个证据要等下一次 Actions 运行。
 
 ## OpenRelTime Studio（桌面图形界面）——独立产品
 
@@ -203,8 +202,7 @@ node_id	taxon_set	min_bound	max_bound	density	density_params
 
 ## 验证
 
-本项目的验收门槛内置于测试套件。每个门槛实际断言什么，以及哪些随包交付的模块
-不在覆盖范围内，都记录在 [`docs/validation-zh.md`](docs/validation-zh.md)。一键复现：
+本项目的验收门槛内置于测试套件。一键复现：
 
 ```bash
 python -m pytest tests/
@@ -230,10 +228,7 @@ python -m pytest tests/
 | [docs/usage-zh.md](docs/usage-zh.md) | 详细使用说明（全部子命令、输出文件、FAQ 与报错信息） | [docs/usage-en.md](docs/usage-en.md) |
 | [docs/parameters-zh.md](docs/parameters-zh.md) | 参数手册（全部可选参数，含各子命令选项对照表） | [docs/parameters.md](docs/parameters.md) |
 | [docs/methods-zh.md](docs/methods-zh.md) | 方法、假设与局限 | [docs/methods.md](docs/methods.md) |
-| [docs/validation-zh.md](docs/validation-zh.md) | 验证门槛、覆盖缺口与已测平台 | [docs/validation.md](docs/validation.md) |
 | [docs/tutorials/](docs/tutorials/) | 三篇逐步教程（`*_zh.md`） | [docs/tutorials/](docs/tutorials/) |
-| [docs/adr/README-zh.md](docs/adr/README-zh.md) | 架构决策记录（ADR）索引 | [docs/adr/README.md](docs/adr/README.md) |
-| [CHANGELOG-zh.md](CHANGELOG-zh.md) | 版本记录 | [CHANGELOG.md](CHANGELOG.md) |
 | [THIRD-PARTY-NOTICES-zh.md](THIRD-PARTY-NOTICES-zh.md) | 参考材料与被改造的常数，逐来源说明 | [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) |
 | [data/PROVENANCE-zh.md](data/PROVENANCE-zh.md) | 每一个随包第三方文件的来源、许可与引用 | [data/PROVENANCE.md](data/PROVENANCE.md) |
 

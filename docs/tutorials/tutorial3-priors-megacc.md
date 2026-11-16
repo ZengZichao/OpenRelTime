@@ -60,7 +60,7 @@ openreltime megacc -i mam.treefile -c calibrations.tsv --megacc /opt/megacc \
 # results land in mam_mega_megacc_times.csv
 ```
 
-Two limits apply (see `docs/validation.md`): the bridge needs a real `megacc`
+Two limits apply: the bridge needs a real `megacc`
 executable, which CI neither installs nor runs, so MEGA-CC agreement is
 established against the published R3F/MEGA results and the shipped golden files
 rather than by a head-to-head run here; and OpenRelTime's analytical RRF layer

@@ -23,7 +23,7 @@ The fine iteration order of MEGA's violation propagation is a heuristic not
 fully specified by the paper; this implementation follows the msz236 prose
 (and the ``TimeFactor``/``MinTimeFactor``/``MaxTimeFactor`` design of MEGA's
 ``mreltimecomputer.pas``, GPL-3) and is validated by tests against
-hand-worked cases (Gate G7, docs/validation.md).
+hand-worked cases (Gate G7).
 
 Input validation is strict on purpose: a calibration row that carries neither
 a finite ``min_bound`` nor a finite ``max_bound`` contributes no constraint at

@@ -17,7 +17,7 @@ Implements the delta method of
   for deeper ones (eqs 15-17); here the derivatives of the *whole-pipeline*
   time function are taken numerically, which is algebraically identical to
   the recursion under the no-covariance assumption and stays valid for
-  arbitrary calibrated paths (see docs/methods.md and ADR-005, indexed in docs/adr/README.md).
+  arbitrary calibrated paths (see docs/methods.md).
 * CIs use the *relative RRF lineage rates* ``r_j`` (msz236 eqs 1-4) that
   ``TimeResult.rates``/``CalibratedResult.rates`` carry - i.e. the rates from
   before the absolute-time conversion, not the calibrated per-time-unit rates in

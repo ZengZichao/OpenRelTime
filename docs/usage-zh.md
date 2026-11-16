@@ -6,8 +6,7 @@
 
 本说明面向日常使用，覆盖安装、输入准备、全部子命令、校正文件格式、输出
 文件清单、独立发行的桌面图形界面指引、常见问题与故障排查。全部可选参数的语义见
-[参数手册](parameters-zh.md)；算法原理与局限见 [方法说明](methods-zh.md)；
-验证门槛见 [验证说明](validation-zh.md)。
+[参数手册](parameters-zh.md)；算法原理与局限见 [方法说明](methods-zh.md)。
 
 ---
 
@@ -96,7 +95,7 @@ RAxML 与 FastTree 的 `.treefile` 可直接使用）。要求：
 **不提供外群时**：该选项可以省略，此时既不置根也不剔除，树按读入原样使用。
 RelTime 的一切量都锚定在根上，输入文件的根位置因此会静默地决定所有节点年龄，而
 OpenRelTime 对此**不做任何警告**。请务必确认输入树已按预期的单系群（clade）置根（R3F 强制
-要求外群；见 `docs/validation-zh.md` §5）。
+要求外群）。
 
 **完整单系群检查**：多末端外群必须构成一个完整的单系群（complete clade）
 ——回溯到这些分支的最近共同祖先（MRCA）后，该祖先下的**所有**末端都必须属于
@@ -280,8 +279,7 @@ openreltime blb -a alignment.fasta --iqtree /path/to/iqtree \
 表一起放在输出目录中；API 的 `workdir=None` 则另建临时目录，运行结束后不删除）；
 `--seed` 同时以 `-seed` 传给每一次 IQ-TREE 运行。默认
 `--gamma 0.7`、`10 x 10` 落在 BLB 许可范围内，但**不**复现已发表的 RelTime-JA
-运行（`g = 0.78`、`20 x 20`），详见 `docs/parameters-zh.md` 与
-`docs/validation-zh.md`。
+运行（`g = 0.78`、`20 x 20`），详见 `docs/parameters-zh.md`。
 
 ### 3.9 MEGA-CC 桥接（可选）
 
@@ -300,7 +298,7 @@ RelTime），`--mao custom.mao` 可用手写的控制文件替代生成文件。
 序，因此 MEGA-CC 的一致性依据已发表的 R3F/MEGA 结果与随包金标准文件确立，而不是依据
 此处新做的头对头实测。第二，OpenRelTime 的解析 RRF 层缺少 MEGA 的
 似然比精修，与 MEGA 的逐节点差异属预期之内。把它当作对照工具，不要当作等价性声
-明（见 `docs/validation-zh.md`）。
+明。
 
 ## 4. 校正文件格式
 
@@ -419,7 +417,7 @@ LRT 速率约束精修。二者应高度相关（相关系数报告为 0.98～0.
 在 274 分类群哺乳动物基准树上，速率门槛 G2a 断言回归斜率 ≥ 0.999 且中位相对
 偏差 ≤ 1e-6，时间门槛 G2b 断言斜率 ≥ 0.999 加逐节点最大相对偏差 ≤ 1e-6。实测中位
 约为 6.8e-16（速率）与 8.7e-16（时间）；速率最大偏差约 4.8e-15，属于观测值、不受
-断言约束（见 `docs/validation-zh.md`）。
+断言约束。
 
 **Q3 树有 10% 以上零枝长怎么办？**
 软件会发出警告（阈值为 10%，与 R3F 一致）。受影响的估计不可靠，建议重新推断树；
@@ -474,7 +472,7 @@ bounds）、msz014（CorrTest）与 btab307（ddBD）。
   （`windows-latest`，引擎套件加端到端套件）上以 Python 3.13 运行。Windows 作业自
   0.1.1 加入，首次运行在下一次 push；
   外部工具链（`blb` 的 IQ-TREE、`megacc` 的 MEGA-CC）在**任何**平台上都不由工作流
-  安装——已测与仅声明的对照见 `docs/validation-zh.md`；
+  安装；
 - 随机性（多分叉二叉化、有效边界、BLB、姊妹对重采样）一律经 `--seed` 注入并写入
   `_report.json`。只有多分叉二叉化用的是标准库 `random.Random` 而非 numpy，且
   `monophyly` 根本没有报告块可记——详见 `docs/parameters-zh.md`。
