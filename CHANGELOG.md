@@ -5,6 +5,21 @@
 OpenRelTime follows Semantic Versioning.  This file records the contents of
 each release, newest first.
 
+## Unreleased
+
+### Fixed
+
+- **`pyproject.toml` declares the licence in PEP 639 form.**  `license` was
+  the legacy `{ text = ... }` table, which current setuptools flags on every
+  build; it is now the SPDX string `GPL-3.0-or-later` with an explicit
+  `license-files = ["LICENSE"]`, and the superseded
+  `License :: OSI Approved :: ...` classifier is removed.  The build floor rises
+  from `setuptools>=68` to `setuptools>=77`.
+- **The sdist now carries the complete unit suite.**  `MANIFEST.in` includes
+  `tests/` explicitly; previously `tests/compare_golden.py` was left out by
+  setuptools' implicit `test*.py` rule while `e2e_tests/` was shipped
+  explicitly.
+
 ## 0.1.1 — 2026-10-14
 
 Bug-fix and hardening release prepared during pre-submission review of the

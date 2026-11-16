@@ -1,5 +1,8 @@
+# setuptools>=77 is required for the PEP 639 `license` string and
+# `license-files` below; 68 only understands the legacy `license = {text=...}`
+# table, which current setuptools flags on every build.
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +11,9 @@ version = "0.1.1"
 description = "OpenRelTime: relative rate framework (RRF) molecular dating in Python"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "GPL-3.0-or-later" }
+# PEP 639 form: SPDX expression plus an explicit license file list.
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 authors = [
   { name = "曾子超", email = "zengzichao@sjtu.edu.cn" },
   { name = "王寅炤", email = "wyz@sjtu.edu.cn" },
@@ -23,7 +28,7 @@ keywords = [
 ]
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    # PEP 639: the license expression above supersedes a "License ::" classifier.
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",

@@ -4,6 +4,19 @@
 
 OpenRelTime 遵循语义化版本规范。本文件记录各版本的发布内容，最新版本在最前。
 
+## 未发布
+
+### 修复
+
+- **`pyproject.toml` 以 PEP 639 形式声明许可证。** `license` 此前是旧式的
+  `{ text = ... }` 表，当前 setuptools 每次构建都会发出提示；现改为 SPDX
+  字符串 `GPL-3.0-or-later`，显式声明 `license-files = ["LICENSE"]`，并移除
+  已被取代的 `License :: OSI Approved :: ...` 分类器。构建下限由
+  `setuptools>=68` 提高到 `setuptools>=77`。
+- **sdist 现在携带完整的单元测试套件。** `MANIFEST.in` 显式收录 `tests/`；
+  此前 `tests/compare_golden.py` 因不匹配 setuptools 隐式的 `test*.py` 规则
+  而被漏掉，而 `e2e_tests/` 一直是显式收录的。
+
 ## 0.1.1 — 2026-10-14
 
 缺陷修复与加固版本，产生于为随附的 *Bioinformatics* Application Note 所做的

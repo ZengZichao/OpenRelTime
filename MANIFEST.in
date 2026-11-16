@@ -27,5 +27,10 @@ recursive-include reproduce *
 recursive-include figures *.py *.json *.md
 recursive-include e2e_tests *
 prune e2e_tests/outputs
+# The unit suite ships in the sdist as well, so installing from a source
+# distribution leaves `tests/` runnable.  This is explicit because
+# `tests/compare_golden.py` does not match setuptools' implicit `test*.py`
+# sdist rule and would otherwise be left out of the tarball.
+recursive-include tests *.py
 
 global-exclude __pycache__ *.py[cod] .DS_Store
