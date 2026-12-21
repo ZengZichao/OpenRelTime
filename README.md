@@ -68,7 +68,7 @@ python -m pip install --editable ".[dev,plot]"
 
 The sdist and wheel of each release are also attached to the corresponding
 GitHub release (for example,
-[v0.1.1](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.1)).
+[v0.1.2](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.2)).
 In a conda or micromamba environment, activate the target environment before
 installing.  The desktop GUI is distributed separately; see
 [OpenRelTime Studio](#openreltime-studio-separate-desktop-gui).
@@ -218,16 +218,16 @@ Newick/NEXUS tree, run RRF and calibrations, compute analytical CIs, CorrTest
 and ddBD, and export CSV/NEXUS/JSON/PNG files with an equivalent command-line
 record.
 
-Install the engine and the v0.1.1 Studio wheel from its release:
+Install the engine and the v0.1.2 Studio wheel from its release:
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
 openreltime-studio
 ```
 
 A standalone Apple Silicon build
-(`OpenRelTimeStudio-v0.1.1-macOS-arm64.zip`) is attached to the same release.
+(`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`) is attached to the same release.
 Project and manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
 
 ## Contributing and support
@@ -256,7 +256,7 @@ version records are
   author    = {曾子超 and 王寅炤},
   title     = {OpenRelTime: relative rate framework based molecular dating in Python},
   year      = {2026},
-  version   = {0.1.1},
+  version   = {0.1.2},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23053145},
   url       = {https://github.com/ZengZichao/OpenRelTime}

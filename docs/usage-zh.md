@@ -2,7 +2,7 @@
 
 **语言：中文** · [English](usage.md)
 
-版本 0.1.1 · Python ≥ 3.10 · 许可 GPL-3.0-or-later
+版本 0.1.2 · Python ≥ 3.10 · 许可 GPL-3.0-or-later
 
 本说明面向日常使用，覆盖安装、输入准备、全部子命令、校正文件格式、输出
 文件清单、独立发行的桌面图形界面指引、常见问题与故障排查。全部可选参数的语义见
@@ -30,7 +30,7 @@ python -m pip install --editable ".[dev,plot]"   # 核心 + 绘图 + 开发工�
 ```
 
 各版本的 sdist 与 wheel 归档也继续挂在对应的 GitHub Release 上（如
-[v0.1.1](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.1)），
+[v0.1.2](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.2)），
 供溯源使用。
 
 `plot`（matplotlib 绘图）与 `dev`（pytest、pytest-cov、ruff、mypy，面向开发者）
@@ -388,12 +388,12 @@ cal2  = ort.calibrate(times, cals, taxon_table=table_map)
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
 openreltime-studio
 ```
 
 Apple Silicon 上还可以直接取 Studio 的 Release 附件
-`OpenRelTimeStudio-v0.1.1-macOS-arm64.zip`，完全不需要 Python。
+`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`，完全不需要 Python。
 
 * 项目主页与图形界面手册：<https://github.com/ZengZichao/OpenRelTime-Studio>。
   本说明只描述引擎；窗口布局、菜单与界面操作细节见该项目自己的文档。

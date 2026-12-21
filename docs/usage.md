@@ -2,7 +2,7 @@
 
 **Language: English** · [中文](usage-zh.md)
 
-Version 0.1.1 · Requires Python ≥ 3.10 · Licence GPL-3.0-or-later
+Version 0.1.2 · Requires Python ≥ 3.10 · Licence GPL-3.0-or-later
 
 This guide covers installation, input preparation, every subcommand, the
 calibration file format, the output inventory, a pointer to the separately
@@ -34,7 +34,7 @@ python -m pip install --editable ".[dev,plot]"   # core + plotting + dev tools
 ```
 
 The sdist and wheel of each release also remain attached to the matching
-GitHub release (e.g. [v0.1.1](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.1))
+GitHub release (e.g. [v0.1.2](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.2))
 for provenance.
 
 `plot` (matplotlib visualisation) and `dev` (pytest, pytest-cov, ruff, mypy for
@@ -435,12 +435,12 @@ wheel is installed from its release:
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
 openreltime-studio
 ```
 
 On Apple Silicon, Studio's release also attaches a prebuilt
-`OpenRelTimeStudio-v0.1.1-macOS-arm64.zip` that needs no Python at all.
+`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip` that needs no Python at all.
 
 * Home page and GUI manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
   This guide documents the engine only; window layout and menu details live in

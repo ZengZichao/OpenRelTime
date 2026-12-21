@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openreltime"
-version = "0.1.1"
+version = "0.1.2"
 description = "OpenRelTime: relative rate framework (RRF) molecular dating in Python"
 readme = "README.md"
 requires-python = ">=3.10"

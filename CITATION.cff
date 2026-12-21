@@ -10,15 +10,15 @@ authors:
   - name: "王寅炤"
     email: "wyz@sjtu.edu.cn"
     orcid: "https://orcid.org/0000-0001-8715-1386"
-version: 0.1.1
+version: 0.1.2
 # The DOI below is the engine's *concept* DOI: it resolves to the version-agnostic
-# record for the software as a whole and is therefore correct for 0.1.1 today.
-# Zenodo version records now exist for both releases — 10.5281/zenodo.23053146
+# record for the software as a whole and is therefore correct for 0.1.2 today.
+# Zenodo version records exist for earlier releases — 10.5281/zenodo.23053146
 # for v0.1.0 and 10.5281/zenodo.23356479 for v0.1.1 — so cite one of those
 # instead when a specific archived release must be pinned.  Never pair the v0.1.0
 # record with this version.  See README.md's citation block.
 doi: "10.5281/zenodo.23053145"
-date-released: "2026-10-14"
+date-released: "2026-12-21"
 repository-code: "https://github.com/ZengZichao/OpenRelTime"
 license: GPL-3.0-or-later
 funding: >-

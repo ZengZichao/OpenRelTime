@@ -59,7 +59,7 @@ python -m pip install --editable ".[dev,plot]"
 ```
 
 各版本的 sdist 与 wheel 也挂在对应的 GitHub Release 上（例如
-[v0.1.1](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.1)）。
+[v0.1.2](https://github.com/ZengZichao/OpenRelTime/releases/tag/v0.1.2)）。
 在 conda 或 micromamba 环境中，请先激活目标环境再安装。桌面图形界面独立发行，
 见下文「OpenRelTime Studio（独立桌面图形界面）」。
 
@@ -191,16 +191,16 @@ NEXUS `[&rate=...]` 往返检查、CorrTest 与 R3F 参考得分（0.9996）的�
 Newick 或 NEXUS 树、运行 RRF 与校正、计算解析置信区间、CorrTest 与 ddBD，并导出
 CSV/NEXUS/JSON/PNG 文件及等效命令行。
 
-安装引擎与 v0.1.1 Studio wheel：
+安装引擎与 v0.1.2 Studio wheel：
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
 openreltime-studio
 ```
 
 同一 Release 还提供独立的 Apple Silicon 构建包
-`OpenRelTimeStudio-v0.1.1-macOS-arm64.zip`。项目主页与手册：
+`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`。项目主页与手册：
 <https://github.com/ZengZichao/OpenRelTime-Studio>。
 
 ## 参与贡献与获取支持
@@ -225,7 +225,7 @@ Zenodo *concept* DOI
   author    = {曾子超 and 王寅炤},
   title     = {OpenRelTime: relative rate framework based molecular dating in Python},
   year      = {2026},
-  version   = {0.1.1},
+  version   = {0.1.2},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23053145},
   url       = {https://github.com/ZengZichao/OpenRelTime}

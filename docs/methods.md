@@ -27,7 +27,7 @@ MEGA's RelTime applies the RRF analytical solution *and* an additional
 likelihood-ratio-test (LRT) refinement in which daughter branches whose
 rates do not differ significantly are constrained to the ancestral rate.
 That step requires the sequence alignment and maximum-likelihood branch
-re-optimisation.  **OpenRelTime 0.1.1 implements the analytical RRF layer
+re-optimisation.  **OpenRelTime 0.1.2 implements the analytical RRF layer
 only** — the same layer that R3F implements — so results are expected to be
 *highly correlated* with MEGA RelTime but not identical.  Report
 correlations, not equality, when comparing against MEGA.

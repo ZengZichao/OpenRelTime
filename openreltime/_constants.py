@@ -119,6 +119,6 @@ BLB_GAMMA_RANGE: tuple[float, float] = (0.6, 0.9)
 # Software metadata
 # ---------------------------------------------------------------------------
 
-VERSION: str = "0.1.1"
+VERSION: str = "0.1.2"
 SOFTWARE_NAME: str = "OpenRelTime"
 SOFTWARE_URL: str = "https://github.com/ZengZichao/OpenRelTime"
