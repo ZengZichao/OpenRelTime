@@ -42,7 +42,7 @@ contributors) are the only extras the package declares
 (`[project.optional-dependencies]` in `pyproject.toml`); the
 analytical confidence intervals are pure SciPy/NumPy and need no extra.  Combine
 extras in one call when you need several, e.g.
-`pip install --editable ".[plot,dev]"`.  The
+`python -m pip install --editable ".[plot,dev]"`.  The
 desktop GUI is **not** an extra of this package — it is its own distribution,
 `OpenRelTime-Studio`, which depends on this engine (§7).
 Verify with `openreltime --version` (short alias `ort`).  In a
@@ -51,16 +51,16 @@ package lands in it:
 
 ```bash
 micromamba activate <your-env>      # or: conda activate <your-env>
-pip install --editable ".[dev,plot]"
+python -m pip install --editable ".[dev,plot]"
 ```
 
-There are no
-compiled extensions; installation is fast on Linux, macOS and Windows.
+There are no compiled extensions; installation is fast on Linux, macOS and
+Windows.
 
 ### 1.2 Working against a checkout
 
 An **editable install is the supported way** to run analysis, benchmark or
-figure scripts that live outside the repository against a source checkout: the
+plotting scripts that live outside the repository against a source checkout: the
 checkout (and therefore the `openreltime` package and the console scripts
 `openreltime`/`ort`) is then importable from any working
 directory, so a script simply writes
@@ -434,7 +434,7 @@ The engine comes from PyPI; Studio itself is not on a package index yet, so its
 wheel is installed from its release:
 
 ```bash
-pip install "openreltime[plot]" \
+python -m pip install "openreltime[plot]" \
   "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
 openreltime-studio
 ```
@@ -442,17 +442,14 @@ openreltime-studio
 On Apple Silicon, Studio's release also attaches a prebuilt
 `OpenRelTimeStudio-v0.1.1-macOS-arm64.zip` that needs no Python at all.
 
-* Home page: <https://github.com/ZengZichao/OpenRelTime-Studio>
-* Interface capabilities: a fully bilingual UI (English / 简体中文, switched live from
-  *View ▸ Language*), light and dark themes (*View ▸ Theme*), four root orientations
-  (*View ▸ Root position*), a hand-drawn vector SVG icon, and a built-in example tree
-  with demo calibrations (*File ▸ Open Bundled Example…*).
-* What it does: load a Newick/NEXUS tree, run RRF, add calibrations by clicking
-  internal nodes on the canvas, then run calibration, analytical CIs, CorrTest
-  and ddBD; export CSV/NEXUS/JSON/PNG plus the equivalent command line.
-* Window layout, the run-button prerequisite chain, what export writes and the
-  rest of the GUI manual: **see that project's own documentation**.  This guide
-  documents the engine only.
+* Home page and GUI manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
+  This guide documents the engine only; window layout and menu details live in
+  that project's documentation.
+* Core workflow: load a Newick/NEXUS tree, run RRF, add calibrations by
+  clicking internal nodes, run calibration, analytical CIs, CorrTest and ddBD,
+  and export CSV/NEXUS/JSON/PNG plus the equivalent command line.
+* The interface is bilingual (English / 简体中文) with light and dark themes
+  and includes a bundled example tree.
 * The calibration file it loads is the same format as §4, and the files it
   exports are the same as §5.
 
@@ -520,12 +517,12 @@ bounds), msz014 (CorrTest) and btab307 (ddBD).
 - tests: `python -m pytest` from the repository root runs the engine suite
   (`tests/`).  The desktop front end carries its own tests in the separate
   `OpenRelTime-Studio` project (§7);
-- continuous integration: `.github/workflows/ci.yml` runs that suite on
-  Python 3.10, 3.11, 3.12 and 3.13 on Ubuntu, on Python 3.13 on macOS, and on
-  Python 3.13 on Windows (`windows-latest`, engine plus end-to-end suites).
-  The Windows job was added for 0.1.1 and its first run is the next push;
-  external-tool paths (IQ-TREE for `blb`, MEGA-CC for `megacc`) are not
-  installed in the workflow on **any** platform;
+- continuous integration: `.github/workflows/ci.yml` runs the unit and
+  end-to-end suites on Ubuntu with Python 3.10, 3.11, 3.12 and 3.13, on macOS
+  with Python 3.13, and on Windows (`windows-latest`) with Python 3.13; a
+  separate minimum-dependency job runs on Python 3.10.  External-tool paths
+  (IQ-TREE for `blb`, MEGA-CC for `megacc`) are not installed in the workflow
+  on **any** platform;
 - all randomness (polytomy binarisation, effective bounds, BLB, sister
   resampling) flows through `--seed` and is recorded in `_report.json`.  Only
   the polytomy draw uses the stdlib `random.Random` instead of numpy, and

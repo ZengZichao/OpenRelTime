@@ -4,7 +4,7 @@
 
 This directory contains the **full-flow, real-data end-to-end tests** for OpenRelTime. Instead of mocking internal functions, these tests run the actual `openreltime` analysis modules through both the command-line interface (CLI) and the Python API, and compare outputs against the project's built-in golden results.
 
-The test files are shipped with the package so users can run them independently after installation to verify that the example analysis workflow can be fully reproduced in their local environment.
+The test files are shipped in the source distribution (sdist) so users building from source can run them independently to verify that the example analysis workflow can be fully reproduced in their local environment.  They are not installed by the wheel.
 
 ## Directory Layout
 
@@ -35,18 +35,19 @@ e2e_tests/
 
 ## Environment Requirements
 
-1. Activate the `openreltime` conda environment:
+1. Activate the Python or conda/micromamba environment you want to use:
    ```bash
-   conda activate openreltime
+   conda activate <your-env>      # or: micromamba activate <your-env>
    ```
-2. Install the current package in editable mode with all optional dependencies:
+2. From the repository root, install the package in editable mode with the
+   test and plotting extras:
    ```bash
-   pip install --editable ".[dev,plot]"
+   python -m pip install --editable ".[dev,plot]"
    ```
 3. (Optional) To run the external-tool tests, install the corresponding binaries:
-   - **IQ-TREE** for the BLB tests. Install into the current environment with micromamba:
+   - **IQ-TREE** for the BLB tests, e.g. into the active environment:
      ```bash
-     micromamba install -p /path/to/openreltime/env -c conda-forge -c bioconda iqtree
+     micromamba install -c conda-forge -c bioconda iqtree
      ```
    - **MEGA-CC `megacc`** for the megacc bridge tests. It is not available on the main conda channels; install manually and set the `MEGACC` environment variable.
 
@@ -72,12 +73,14 @@ python -m pytest e2e_tests/ -v
 # RRF core tests only
 python -m pytest e2e_tests/cases/test_01_rrf_core.py -v
 
-# Generate an HTML report
+# Generate an HTML report (requires the optional pytest-html plugin)
 python -m pytest e2e_tests/ -v --html=e2e_tests/outputs/report.html
 ```
 
-> Note: the default `testpaths` in `pyproject.toml` only includes `tests/`, so
-> you must explicitly pass `e2e_tests/` when running this suite.
+> `pytest-html` is not part of the `dev` extra; install it separately if you
+> want the `--html` report.  The default `testpaths` in `pyproject.toml` only
+> includes `tests/`, so you must explicitly pass `e2e_tests/` when running this
+> suite.
 
 ## Test Modules and Coverage
 

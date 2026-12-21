@@ -77,11 +77,6 @@ markers = [
 [tool.ruff]
 line-length = 88
 target-version = "py310"
-# `figures/` holds the manuscript's figure scripts, released byte-for-byte as
-# the sources that produced the published render (figures/README.md), so they
-# are deliberately not reformatted to this profile; they are outside the
-# package, the import graph and the test suite.
-extend-exclude = ["figures"]
 
 [tool.mypy]
 python_version = "3.10"

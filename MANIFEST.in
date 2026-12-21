@@ -1,8 +1,8 @@
 # Ship the documentation, example and golden-standard data so the paths the
-# docs reference (docs/usage-en.md, docs/usage-zh.md, docs/tutorials/*) resolve
+# docs reference (docs/usage.md, docs/usage-zh.md, docs/tutorials/*) resolve
 # for anyone who installs from the source distribution or a checkout.
 #
-# `data/`, `docs/`, `reproduce/` and `figures/` are top-level directories, not
+# `data/`, `docs/` and `reproduce/` are top-level directories, not
 # Python packages, so setuptools `package-data` cannot place them inside a
 # wheel; they are carried by the source distribution via this file (and by
 # `include-package-data` below), which is what `pip install .` from a checkout
@@ -12,6 +12,10 @@ include LICENSE
 include README.md
 include README-zh.md
 include CITATION.cff
+include CONTRIBUTING.md
+include CONTRIBUTING-zh.md
+include SECURITY.md
+include SECURITY-zh.md
 include THIRD-PARTY-NOTICES.md
 include THIRD-PARTY-NOTICES-zh.md
 include pyproject.toml
@@ -19,10 +23,6 @@ include pyproject.toml
 recursive-include data *
 recursive-include docs *
 recursive-include reproduce *
-# The manuscript's figure scripts and the -data files they draw from
-# (`figures/README.md`).  Restricted to source types, never `*`: a local render
-# with `--outdir figures` would otherwise drop PDF/PNG artwork into the sdist.
-recursive-include figures *.py *.json *.md
 recursive-include e2e_tests *
 prune e2e_tests/outputs
 # The unit suite ships in the sdist as well, so installing from a source

@@ -41,3 +41,6 @@ reproduce/out/
 
 # End-to-end test artefacts
 e2e_tests/outputs/
+
+# Local manuscript figure workspace (not part of the software repository)
+figures/

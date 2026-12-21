@@ -19,8 +19,9 @@ body:
       label: Steps to reproduce / 复现步骤
       description: Commands and input files (tree, calibrations, FASTA) that trigger the problem. / 触发问题的完整命令与输入文件。
       placeholder: |
-        1. openreltime rrf --tree example.nwk ...
+        1. openreltime rates-times -i example.nwk --outgroup "Out1,Out2" -o prefix
         2. ...
+        3. Attach or describe the relevant `<prefix>_report.json` and output files.
     validations:
       required: true
   - type: input

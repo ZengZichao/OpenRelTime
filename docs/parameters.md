@@ -203,19 +203,15 @@ alone.
     you gave.  Because that edge is a ratio of your age to the node's relative
     time, the solution is **invariant to the unit of the bounds** — state the
     same constraint in Ma or in Ga and every age comes back 1000x apart and
-    nothing else changes.  This replaces the `0.1.0` behaviour of flooring the
-    factor at `1.0`: that constant belongs to the unitless RRF relative scale,
-    not to your time unit, so a minimum bound asking for a *younger* tree than
-    the uncalibrated solution was left silently inert while a maximum bound
-    above it *inflated* every age in the tree.
-  * **The converged ages are re-checked against the tree.**  The violation loop
-    tests the worst violator of the round it is fixing, so it can converge with
-    a descendant still older than its ancestor or with a negative age somewhere
-    in the tree; after the loop finishes, every emitted node age is checked for
-    non-negativity and for that nesting, and a failure raises `ValueError`
-    naming the offending node ids.  Nothing is written and no warning-only
-    result is returned.  `data/examples/example_calibrations.tsv` is the
-    shipped demonstration of a set that trips it under `method="effective"`.
+    nothing else changes.  The scale is deliberately not floored at a fixed
+    unitless constant: the bounds must work in any time unit, including a
+    minimum bound asking for a tree younger than the uncalibrated solution.
+  * **The converged ages are validated against the tree.**  After the
+    iterative violation loop, every emitted node age is checked for
+    non-negativity and for ancestor–descendant nesting; a failure raises
+    `ValueError` naming the offending node ids.  No partial result is written.
+    `data/examples/example_calibrations.tsv` is the shipped demonstration of
+    a set that triggers this check under `method="effective"`.
 * `"effective"` — msz236: for each density calibration two dates are sampled
   per replicate as (min, max); the analysis is repeated `n_effective` times;
   the 2.5/97.5 percentiles per calibrated node become *effective bounds*

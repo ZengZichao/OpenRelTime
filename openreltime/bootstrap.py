@@ -16,7 +16,7 @@ Implements the two-level resampling scheme popularised by RelTime-JA
   ``seed``, and IQ-TREE's own heuristics (ML search, subtree pruning and
   the bootstrap trees it draws internally) are seeded per replicate through
   ``-seed`` derived from the *same* generator.  Both are therefore
-  reproducible from ``seed`` alone, as ``docs/usage-en.md`` promises.
+  reproducible from ``seed`` alone, as ``docs/usage.md`` promises.
 
 External-process policy: the executable is resolved and validated up front;
 every token of the command is checked against a strict allow-list (no shell

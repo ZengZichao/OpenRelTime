@@ -1,8 +1,8 @@
 # OpenRelTime 使用说明
 
-**语言：中文** · [English](usage-en.md)
+**语言：中文** · [English](usage.md)
 
-版本：v0.1.1 · 环境：Python ≥ 3.10 · 许可：GPL-3.0-or-later
+版本 0.1.1 · Python ≥ 3.10 · 许可 GPL-3.0-or-later
 
 本说明面向日常使用，覆盖安装、输入准备、全部子命令、校正文件格式、输出
 文件清单、独立发行的桌面图形界面指引、常见问题与故障排查。全部可选参数的语义见
@@ -36,7 +36,7 @@ python -m pip install --editable ".[dev,plot]"   # 核心 + 绘图 + 开发工�
 `plot`（matplotlib 绘图）与 `dev`（pytest、pytest-cov、ruff、mypy，面向开发者）
 即 `pyproject.toml` 中 `[project.optional-dependencies]` 声明的全部 extras；解析
 置信区间只用 NumPy 与 SciPy，不需要额外依赖。需要多个可选依赖时合并书写，例如
-`pip install --editable ".[plot,dev]"`。桌面图形界面**不是**本包的 extra——它是独
+`python -m pip install --editable ".[plot,dev]"`。桌面图形界面**不是**本包的 extra——它是独
 立的发行包 `OpenRelTime-Studio`，反过来依赖本引擎（见 §7）。
 
 安装后可用 `openreltime --version`（或短别名 `ort --version`）验证。在 conda
@@ -44,7 +44,7 @@ python -m pip install --editable ".[dev,plot]"   # 核心 + 绘图 + 开发工�
 
 ```bash
 micromamba activate <your-env>      # 或 conda activate <your-env>
-pip install --editable ".[dev,plot]"
+python -m pip install --editable ".[dev,plot]"
 ```
 
 本包无编译扩展，在 Linux、macOS 与 Windows 上安装都很快。
@@ -387,7 +387,7 @@ cal2  = ort.calibrate(times, cals, taxon_table=table_map)
 引擎从 PyPI 安装；Studio 本身暂未上包索引，其 wheel 从它的 Release 安装：
 
 ```bash
-pip install "openreltime[plot]" \
+python -m pip install "openreltime[plot]" \
   "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.1/openreltime_studio-0.1.1-py3-none-any.whl"
 openreltime-studio
 ```
@@ -395,15 +395,12 @@ openreltime-studio
 Apple Silicon 上还可以直接取 Studio 的 Release 附件
 `OpenRelTimeStudio-v0.1.1-macOS-arm64.zip`，完全不需要 Python。
 
-* 主页：<https://github.com/ZengZichao/OpenRelTime-Studio>
-* 界面能力：完整的中英双语界面（「视图 ▸ 语言」即时切换）、浅色/深色两套主题
-  （「视图 ▸ 主题」）、根节点四向可调（「视图 ▸ 根节点方向」）、手绘矢量 SVG 图标，
-  以及一棵自带演示校正点的内置示例树（「文件 ▸ 打开内置示例…」）。
-* 功能范围：加载 Newick 或 NEXUS 树，运行 RRF，在画布上点选内部节点设置校正
-  点，再依次完成校正、解析置信区间、CorrTest 与 ddBD；导出 CSV、NEXUS、JSON、
-  PNG 四种结果与等效命令行。
-* 窗口布局、各运行按钮的前置条件链、导出具体写了哪些文件，以及其余的界面操作
-  手册：**见该项目自己的文档**。本说明只描述引擎。
+* 项目主页与图形界面手册：<https://github.com/ZengZichao/OpenRelTime-Studio>。
+  本说明只描述引擎；窗口布局、菜单与界面操作细节见该项目自己的文档。
+* 核心流程：加载 Newick 或 NEXUS 树，运行 RRF，在画布上点选内部节点设置校正点，
+  运行校正、解析置信区间、CorrTest 与 ddBD，并导出 CSV、NEXUS、JSON、PNG 结果与
+  等效命令行。
+* 界面支持中英双语（English / 简体中文）、浅色与深色主题，并内置示例树。
 * 它读入的校正文件就是 §4 的格式，它导出的文件就是 §5 清单里的文件。
 
 ## 8. 常见问题（FAQ）
@@ -468,11 +465,10 @@ bounds）、msz014（CorrTest）与 btab307（ddBD）。
   （`tests/`）。桌面前端的自带测试随独立产品 `OpenRelTime-Studio` 一起维护（见
   §7）；
 - 持续集成：`.github/workflows/ci.yml` 在 Ubuntu 上以 Python 3.10、3.11、3.12 和
-  3.13 运行上述测试套件，在 macOS 上以 Python 3.13 运行，在 Windows
-  （`windows-latest`，引擎套件加端到端套件）上以 Python 3.13 运行。Windows 作业自
-  0.1.1 加入，首次运行在下一次 push；
-  外部工具链（`blb` 的 IQ-TREE、`megacc` 的 MEGA-CC）在**任何**平台上都不由工作流
-  安装；
+  3.13 运行单元与端到端测试套件，在 macOS 上以 Python 3.13 运行，在 Windows
+  （`windows-latest`）上以 Python 3.13 运行；另有独立的 Python 3.10
+  最低依赖版本作业。外部工具链（`blb` 的 IQ-TREE、`megacc` 的 MEGA-CC）在
+  **任何**平台上都不由工作流安装；
 - 随机性（多分叉二叉化、有效边界、BLB、姊妹对重采样）一律经 `--seed` 注入并写入
   `_report.json`。只有多分叉二叉化用的是标准库 `random.Random` 而非 numpy，且
   `monophyly` 根本没有报告块可记——详见 `docs/parameters-zh.md`。

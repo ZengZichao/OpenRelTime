@@ -63,13 +63,11 @@ instead of quietly working around the problem:
   therefore carries `1.5`/`4.5` as well as the density: step 3a uses those
   bounds, step 3b replaces them with the dates it samples;
 * rows that no rate rescaling of the tree can satisfy **jointly** raise
-  `ValueError`, naming the negative ages and the parent-child inversions.  In
-  0.1.0 the same set came back as a result carrying warnings.  The previous,
-  placeholder version of this table — a density-only `Elephas`/`Loxodonta` row
-  beside a `70`–`105` `Dasypus`/`Choloepus` bound — was one such set, and the
-  shipped `data/examples/example_calibrations.tsv` still is one: it is
-  documented as a format illustration that is expected to fail, see
-  `data/examples/README.md`.  For a table that runs as it stands use
+  `ValueError`, naming the negative ages and the parent-child inversions; no
+  partial or warning-only result is returned.  The shipped
+  `data/examples/example_calibrations.tsv` is such an unsatisfiable set and is
+  documented as a format illustration that is expected to fail (see
+  `data/examples/README.md`).  For a table that runs as it stands use
   `data/examples/example_calibrations_feasible.tsv` — the same Homo, Mus and
   Dasypus bounds, the `Elephas`/`Loxodonta` row narrowed to `2.0`/`4.0`, and no
   density row.

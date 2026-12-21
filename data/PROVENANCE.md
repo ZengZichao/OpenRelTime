@@ -63,8 +63,7 @@ this command at all; see `reproduce/golden_r3f_fullprec.R` above.
 
 ### Getting the R3F sources the script needs
 
-The script no longer defaults to a directory inside the author's own working
-tree.  It resolves R3F in this order, and stops with the clone instructions if
+The script resolves R3F in this order and stops with the clone instructions if
 it finds neither:
 
 ```bash

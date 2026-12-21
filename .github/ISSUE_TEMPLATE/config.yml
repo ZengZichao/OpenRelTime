@@ -1,1 +1,8 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Documentation / 使用文档
+    url: https://github.com/ZengZichao/OpenRelTime/blob/main/docs/README.md
+    about: Installation, usage, parameters, methods and tutorials / 安装、使用、参数、方法与教程
+  - name: Report a security vulnerability privately / 私下报告安全漏洞
+    url: https://github.com/ZengZichao/OpenRelTime/security/policy
+    about: Please do not report vulnerabilities in public issues / 请勿在公开 issue 中报告安全漏洞

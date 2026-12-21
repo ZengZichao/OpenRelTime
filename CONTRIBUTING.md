@@ -26,10 +26,12 @@ python -m ruff check . --select F,E9     # syntax / unused names
 python -m pytest                         # unit suite (tests/)
 python -m pytest e2e_tests/cases         # end-to-end suite
 python -m build                          # only when packaging files change
+                                         # requires: python -m pip install build
 ```
 
-CI runs the same checks on Ubuntu (Python 3.10–3.13) and macOS (3.13), plus
-a `minimum-versions` job that pins the oldest declared dependency floors
+CI runs the same checks plus the end-to-end suite on Ubuntu (Python 3.10–3.13),
+macOS (Python 3.13) and Windows (`windows-latest`, Python 3.13), plus a
+`minimum-versions` job that pins the oldest declared dependency floors
 (`.github/constraints-minimum.txt`).  `mypy` currently runs **advisory**
 (non-blocking) in CI — run it locally with
 `python -m mypy openreltime --python-version 3.12` and avoid introducing new
@@ -39,8 +41,14 @@ findings.
 
 - Commit messages follow Conventional Commits
   (`feat:`, `fix:`, `docs:`, `chore:`, ...).
-- User-facing documentation is bilingual: if you change `docs/*.md` or a
-  README, update the `-zh` twin in the same PR.
+- User-facing documentation is bilingual: English is canonical and the Chinese
+  counterpart carries the `-zh` suffix.  If you add, rename or change a
+  user-facing document, update both language versions and the index in
+  `docs/README.md` in the same PR.
+- Repository documentation covers installing, using, testing and contributing
+  to the software.  Do not add development plans, review or audit records,
+  fix reports, manuscript drafts, or manuscript figure scripts and data to the
+  repository; describe current behaviour rather than a change history.
 - Golden data under `data/golden/` and `e2e_tests/data/golden/` is
   regenerated with the scripts in `reproduce/` — never edited by hand.
   If a change legitimately alters outputs, regenerate the golden files and

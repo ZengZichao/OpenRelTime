@@ -291,7 +291,7 @@ def _parse_calibrations_or_fail(path: str):
     if not path or not Path(path).exists():
         raise click.ClickException(
             f"calibration file not found: {path!r} (expected the TSV described "
-            "in docs/usage-en.md, section 4)"
+            "in docs/usage.md, section 4)"
         )
     try:
         cals = parse_calibrations(path)

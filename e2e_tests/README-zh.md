@@ -4,7 +4,7 @@
 
 本目录包含 OpenRelTime 的**全流程真实数据端到端测试**。这些测试不模拟内部函数，而是通过命令行（CLI）与 Python API 真实运行 `openreltime` 的各个分析模块，并与项目自带的金标准结果进行比对。
 
-测试文件随软件包一起发布，用户可在安装后独立运行，以验证本地环境能够完整复现示例分析流程。
+测试文件随源码分发包（sdist）一同提供，用户从源码构建后可独立运行，以验证本地环境能够完整复现示例分析流程；wheel 不安装这些测试文件。
 
 ## 目录结构
 
@@ -35,18 +35,18 @@ e2e_tests/
 
 ## 环境要求
 
-1. 激活 `openreltime` conda 环境：
+1. 激活要使用的 Python 或 conda/micromamba 环境：
    ```bash
-   conda activate openreltime
+   conda activate <your-env>      # 或 micromamba activate <your-env>
    ```
-2. 以 editable 模式安装当前包及全部可选依赖：
+2. 在仓库根目录以 editable 模式安装本包及测试、绘图可选依赖：
    ```bash
-   pip install --editable ".[dev,plot]"
+   python -m pip install --editable ".[dev,plot]"
    ```
 3. （可选）若希望运行外部工具测试，需安装对应二进制程序：
-   - **IQ-TREE**：用于 BLB 测试。可用 micromamba 安装到当前环境：
+   - **IQ-TREE**：用于 BLB 测试，可安装到当前环境：
      ```bash
-     micromamba install -p /path/to/openreltime/env -c conda-forge -c bioconda iqtree
+     micromamba install -c conda-forge -c bioconda iqtree
      ```
    - **MEGA-CC `megacc`**：用于 megacc 桥接测试。该工具未在 conda 主频道提供，需手动安装并将路径写入环境变量 `MEGACC`。
 
@@ -72,12 +72,12 @@ python -m pytest e2e_tests/ -v
 # 仅运行 RRF 核心测试
 python -m pytest e2e_tests/cases/test_01_rrf_core.py -v
 
-# 生成 HTML 报告
+# 生成 HTML 报告（需要可选的 pytest-html 插件）
 python -m pytest e2e_tests/ -v --html=e2e_tests/outputs/report.html
 ```
 
-> 说明：`pyproject.toml` 中的默认 `testpaths` 只包含 `tests/`，因此运行 e2e
-> 套件时需要显式指定 `e2e_tests/` 路径。
+> `pytest-html` 不在 `dev` extra 中；需要 `--html` 报告时请另行安装。默认
+> `testpaths` 只包含 `tests/`，因此运行 e2e 套件时需要显式指定 `e2e_tests/` 路径。
 
 ## 测试模块与覆盖范围
 

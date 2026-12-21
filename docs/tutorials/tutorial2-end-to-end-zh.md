@@ -59,12 +59,10 @@ node_id	taxon_set	min_bound	max_bound	density	density_params
   时就会被拒绝。所以第四行除了密度还写了 `1.5`/`4.5`：第 3a 步用这两个边界，第 3b
   步把它们换成自己抽样出来的两个日期；
 * 若一棵树无论怎样缩放速率都无法**同时**满足各行，就抛出 `ValueError`，并点名出现
-  的负年龄与父子倒置。0.1.0 遇到同样的校正表，会把结果连着警告一起返回。本教程
-  此前那一版占位示例——只有密度的 `Elephas`/`Loxodonta` 行，配上 `70`–`105` 的
-  `Dasypus`/`Choloepus` 边界——正是这样一种不可满足的表；随包的
-  `data/examples/example_calibrations.tsv` 也仍然是，所以它被写成一个“预期会失败”
-  的格式示意，见 `data/examples/README-zh.md`。想拿到开箱即用的表，请用
-  `data/examples/example_calibrations_feasible.tsv`——Homo、Mus 与 Dasypus
+  的负年龄与父子倒置；不会返回部分结果或只附警告的结果。随包的
+  `data/examples/example_calibrations.tsv` 就是这样的不可满足表，它被写成一个
+  “预期会失败”的格式示意，见 `data/examples/README-zh.md`。想拿到开箱即用的表，
+  请用 `data/examples/example_calibrations_feasible.tsv`——Homo、Mus 与 Dasypus
   三条边界相同，`Elephas`/`Loxodonta` 那一行收窄为 `2.0`/`4.0`，并且没有密度行。
 
 > 第 4 步求置信区间的对象是一次 **bounds** 校正，因为交给它的正是该结果。
