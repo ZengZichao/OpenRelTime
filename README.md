@@ -218,17 +218,17 @@ Newick/NEXUS tree, run RRF and calibrations, compute analytical CIs, CorrTest
 and ddBD, and export CSV/NEXUS/JSON/PNG files with an equivalent command-line
 record.
 
-Install the engine and the v0.1.3 Studio wheel from its release:
+Install the engine and the v0.1.4 Studio wheel from its release:
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.4/openreltime_studio-0.1.4-py3-none-any.whl"
 openreltime-studio
 ```
 
-Standalone builds (`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`,
-`OpenRelTimeStudio-v0.1.3-Windows-x64.zip` and
-`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`) are attached to the same
+Standalone builds (`OpenRelTimeStudio-v0.1.4-macOS-arm64.zip`,
+`OpenRelTimeStudio-v0.1.4-Windows-x64.zip` and
+`OpenRelTimeStudio-v0.1.4-Linux-x86_64.tar.gz`) are attached to the same
 release.
 Project and manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
 

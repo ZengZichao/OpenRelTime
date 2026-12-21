@@ -191,17 +191,17 @@ NEXUS `[&rate=...]` 往返检查、CorrTest 与 R3F 参考得分（0.9996）的�
 Newick 或 NEXUS 树、运行 RRF 与校正、计算解析置信区间、CorrTest 与 ddBD，并导出
 CSV/NEXUS/JSON/PNG 文件及等效命令行。
 
-安装引擎与 v0.1.3 Studio wheel：
+安装引擎与 v0.1.4 Studio wheel：
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.4/openreltime_studio-0.1.4-py3-none-any.whl"
 openreltime-studio
 ```
 
-同一 Release 还提供独立构建包（`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`、
-`OpenRelTimeStudio-v0.1.3-Windows-x64.zip` 与
-`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`）。项目主页与手册：
+同一 Release 还提供独立构建包（`OpenRelTimeStudio-v0.1.4-macOS-arm64.zip`、
+`OpenRelTimeStudio-v0.1.4-Windows-x64.zip` 与
+`OpenRelTimeStudio-v0.1.4-Linux-x86_64.tar.gz`）。项目主页与手册：
 <https://github.com/ZengZichao/OpenRelTime-Studio>。
 
 ## 参与贡献与获取支持
