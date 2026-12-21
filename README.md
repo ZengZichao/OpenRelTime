@@ -218,16 +218,18 @@ Newick/NEXUS tree, run RRF and calibrations, compute analytical CIs, CorrTest
 and ddBD, and export CSV/NEXUS/JSON/PNG files with an equivalent command-line
 record.
 
-Install the engine and the v0.1.2 Studio wheel from its release:
+Install the engine and the v0.1.3 Studio wheel from its release:
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
 openreltime-studio
 ```
 
-A standalone Apple Silicon build
-(`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`) is attached to the same release.
+Standalone builds (`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`,
+`OpenRelTimeStudio-v0.1.3-Windows-x64.zip` and
+`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`) are attached to the same
+release.
 Project and manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
 
 ## Contributing and support
@@ -242,10 +244,12 @@ privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Citation
 
-The preferred citation is recorded in [`CITATION.cff`](CITATION.cff).  Cite
-[10.5281/zenodo.23053145](https://doi.org/10.5281/zenodo.23053145), the
-engine's Zenodo *concept* DOI, for the software across versions.  Archived
-version records are
+The preferred citation is recorded in [`CITATION.cff`](CITATION.cff) and points
+at the archived record for the current release:
+[10.5281/zenodo.25475400](https://doi.org/10.5281/zenodo.25475400) for **v0.1.2**.
+The Zenodo *concept* DOI
+[10.5281/zenodo.23053145](https://doi.org/10.5281/zenodo.23053145) resolves to
+the software across versions; earlier archived records are
 [10.5281/zenodo.23053146](https://doi.org/10.5281/zenodo.23053146) for
 **v0.1.0** and
 [10.5281/zenodo.23356479](https://doi.org/10.5281/zenodo.23356479) for
@@ -258,7 +262,7 @@ version records are
   year      = {2026},
   version   = {0.1.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23053145},
+  doi       = {10.5281/zenodo.25475400},
   url       = {https://github.com/ZengZichao/OpenRelTime}
 }
 ```

@@ -435,12 +435,14 @@ wheel is installed from its release:
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
 openreltime-studio
 ```
 
-On Apple Silicon, Studio's release also attaches a prebuilt
-`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip` that needs no Python at all.
+Studio's release also attaches prebuilt bundles — Apple Silicon macOS
+(`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`), Windows x64
+(`OpenRelTimeStudio-v0.1.3-Windows-x64.zip`) and Linux x86_64
+(`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`) — that need no Python at all.
 
 * Home page and GUI manual: <https://github.com/ZengZichao/OpenRelTime-Studio>.
   This guide documents the engine only; window layout and menu details live in

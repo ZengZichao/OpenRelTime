@@ -388,12 +388,14 @@ cal2  = ort.calibrate(times, cals, taxon_table=table_map)
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
 openreltime-studio
 ```
 
-Apple Silicon 上还可以直接取 Studio 的 Release 附件
-`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`，完全不需要 Python。
+Studio 的 Release 还附有免 Python 的预构建应用包：Apple Silicon macOS
+（`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`）、Windows x64
+（`OpenRelTimeStudio-v0.1.3-Windows-x64.zip`）与 Linux x86_64
+（`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`）。
 
 * 项目主页与图形界面手册：<https://github.com/ZengZichao/OpenRelTime-Studio>。
   本说明只描述引擎；窗口布局、菜单与界面操作细节见该项目自己的文档。

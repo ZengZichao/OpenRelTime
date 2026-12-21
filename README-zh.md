@@ -191,16 +191,17 @@ NEXUS `[&rate=...]` 往返检查、CorrTest 与 R3F 参考得分（0.9996）的�
 Newick 或 NEXUS 树、运行 RRF 与校正、计算解析置信区间、CorrTest 与 ddBD，并导出
 CSV/NEXUS/JSON/PNG 文件及等效命令行。
 
-安装引擎与 v0.1.2 Studio wheel：
+安装引擎与 v0.1.3 Studio wheel：
 
 ```bash
 python -m pip install "openreltime[plot]" \
-  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.2/openreltime_studio-0.1.2-py3-none-any.whl"
+  "OpenRelTime-Studio @ https://github.com/ZengZichao/OpenRelTime-Studio/releases/download/v0.1.3/openreltime_studio-0.1.3-py3-none-any.whl"
 openreltime-studio
 ```
 
-同一 Release 还提供独立的 Apple Silicon 构建包
-`OpenRelTimeStudio-v0.1.2-macOS-arm64.zip`。项目主页与手册：
+同一 Release 还提供独立构建包（`OpenRelTimeStudio-v0.1.3-macOS-arm64.zip`、
+`OpenRelTimeStudio-v0.1.3-Windows-x64.zip` 与
+`OpenRelTimeStudio-v0.1.3-Linux-x86_64.tar.gz`）。项目主页与手册：
 <https://github.com/ZengZichao/OpenRelTime-Studio>。
 
 ## 参与贡献与获取支持
@@ -213,10 +214,12 @@ openreltime-studio
 
 ## 引用
 
-首选引用信息记录在 [`CITATION.cff`](CITATION.cff) 中。跨版本引用本软件整体请引用
-Zenodo *concept* DOI
-[10.5281/zenodo.23053145](https://doi.org/10.5281/zenodo.23053145)；各版本存档记录为
-**v0.1.0** 的
+首选引用信息记录在 [`CITATION.cff`](CITATION.cff) 中，指向当前版本的存档记录：
+**v0.1.2** 的
+[10.5281/zenodo.25475400](https://doi.org/10.5281/zenodo.25475400)。跨版本引用
+本软件整体可用 Zenodo *concept* DOI
+[10.5281/zenodo.23053145](https://doi.org/10.5281/zenodo.23053145)；更早的存档
+记录为 **v0.1.0** 的
 [10.5281/zenodo.23053146](https://doi.org/10.5281/zenodo.23053146) 与 **v0.1.1** 的
 [10.5281/zenodo.23356479](https://doi.org/10.5281/zenodo.23356479)。
 
@@ -227,7 +230,7 @@ Zenodo *concept* DOI
   year      = {2026},
   version   = {0.1.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23053145},
+  doi       = {10.5281/zenodo.25475400},
   url       = {https://github.com/ZengZichao/OpenRelTime}
 }
 ```

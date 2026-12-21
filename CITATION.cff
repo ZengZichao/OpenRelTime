@@ -11,13 +11,15 @@ authors:
     email: "wyz@sjtu.edu.cn"
     orcid: "https://orcid.org/0000-0001-8715-1386"
 version: 0.1.2
-# The DOI below is the engine's *concept* DOI: it resolves to the version-agnostic
-# record for the software as a whole and is therefore correct for 0.1.2 today.
-# Zenodo version records exist for earlier releases — 10.5281/zenodo.23053146
-# for v0.1.0 and 10.5281/zenodo.23356479 for v0.1.1 — so cite one of those
-# instead when a specific archived release must be pinned.  Never pair the v0.1.0
-# record with this version.  See README.md's citation block.
-doi: "10.5281/zenodo.23053145"
+# The DOI below is the Zenodo *version* record minted for v0.1.2 when the
+# release was published (concept DOI: 10.5281/zenodo.23053145, which is what
+# this file carried until then).  Earlier version records are
+# 10.5281/zenodo.23053146 for v0.1.0 and 10.5281/zenodo.23356479 for v0.1.1;
+# never pair an older version record with this version.  The next release
+# repeats the ritual: tag, wait for Zenodo to mint the version record, then
+# swap `doi` and set `date-released` to its publication date (see README.md's
+# citation block).
+doi: "10.5281/zenodo.25475400"
 date-released: "2026-12-21"
 repository-code: "https://github.com/ZengZichao/OpenRelTime"
 license: GPL-3.0-or-later
